@@ -4,6 +4,8 @@ Every Monday the top unticked topic becomes a video. Edit this file any time.
 
 ## Settings
 
+- Page: 2-Minute Wins
+- Niche: tiny habits that take two minutes or less. Every video must fit this.
 - Post to: YouTube
 - Upload automatically: yes
 - YouTube visibility: public
@@ -15,8 +17,8 @@ While it is blank, videos are made but never posted.
 
 ## Topics (one per line, add your own notes after the topic)
 
-- [ ] Why you should plan tomorrow tonight
 - [ ] The 5-second trick to stop overthinking a decision
 - [ ] One tab, one task: how to focus again
 
 ## Done
+- [x] Why you should plan tomorrow tonight - 2026-12-16 - output/plan-tomorrow-tonight.mp4 - not posted: video-only run, posting skipped on request

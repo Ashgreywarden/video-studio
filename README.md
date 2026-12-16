@@ -1,8 +1,19 @@
-# Video studio
+# 2-Minute Wins
 
-Makes one short vertical video a week from a list of topics, then posts it.
+![2-Minute Wins banner](brand/banner.png)
 
-**Sample:** [output/two-minute-rule.mp4](output/two-minute-rule.mp4) (20 seconds, vertical)
+An automated page that makes one AI-generated short video a week.
+
+**Niche:** tiny habits that take two minutes or less, for people whose to-do list keeps growing.
+**Page identity:** flat bright colours, a stopwatch with a tick, one narrator, captions in a dark box. The art is in [brand/](brand).
+**Every video:** a hook, one idea, concrete examples, a payoff, then a question to the viewer.
+
+## Videos
+
+| Video | Length | How it was made |
+| --- | --- | --- |
+| [The two-minute rule](output/two-minute-rule.mp4) | 20 s | Made with Claude Code while building the pipeline |
+| [Plan tomorrow tonight](output/plan-tomorrow-tonight.mp4) | 23 s | Made by the one command below, in 7.4 minutes with no manual steps |
 
 ## Make a video with one command
 
