@@ -1,54 +1,34 @@
-# Remotion video
+# Video studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Makes one short vertical video a week from a list of topics, then posts it.
 
-Welcome to your Remotion project!
+## How it works
+
+1. Add topics to [WEEKLY-VIDEOS.md](WEEKLY-VIDEOS.md), which also holds the settings.
+2. Every Monday a Claude scheduled task follows [automation/weekly-video.md](automation/weekly-video.md): script, ElevenLabs voiceover, WhisperX word timings, Remotion animation, render, then posting through Postiz.
+3. Finished videos land in `out/weekly/` (not committed).
+
+`automation/weekly-video.md` is a copy for reference. The live task is edited in the Claude app.
+
+## Setup on a new computer
+
+Needs Node.js 22.19+, Python 3.12 and FFmpeg. `scripts/finish.mjs` expects FFmpeg installed on Windows with `winget install Gyan.FFmpeg`.
+
+```powershell
+npm install
+python -m venv .venv
+.venv\Scripts\pip install whisperx auto-editor
+```
+
+Connect the ElevenLabs and Postiz MCP servers in Claude Code, and set a `POSTIZ_API_KEY` user environment variable. Never commit keys.
 
 ## Commands
 
-**Install Dependencies**
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Preview videos in Remotion Studio |
+| `.venv/Scripts/python scripts/transcribe.py <audio> <json>` | Word-by-word captions |
+| `node scripts/finish.mjs <CompositionId> <slug>` | Render, fix loudness, save check frames |
+| `node scripts/upload.mjs <mp4>` | Upload to the Postiz library (does not post) |
 
-```console
-npm i --loglevel=error
-```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Remotion is free for individuals and teams of up to 3. Larger companies need a [licence](https://www.remotion.dev/license).
