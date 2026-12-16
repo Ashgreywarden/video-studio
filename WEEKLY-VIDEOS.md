@@ -4,7 +4,7 @@ Every Monday the top unticked topic becomes a video. Edit this file any time.
 
 ## Settings
 
-- Post to:
+- Post to: YouTube
 - Upload automatically: yes
 - YouTube visibility: public
 - Style: colourful animated scenes, upbeat, about 20 seconds, vertical
