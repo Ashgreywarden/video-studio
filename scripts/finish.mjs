@@ -1,7 +1,7 @@
 // Renders a composition, evens out the loudness and saves frames to check.
 // Usage: node scripts/finish.mjs <CompositionId> <slug>
 import { execFileSync, execSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const [id, slug] = process.argv.slice(2);
@@ -25,4 +25,6 @@ ff(["-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "4
 ff(["-i", final, "-vf", "fps=2/3,scale=300:-1,tile=6x4", "-frames:v", "1", `out/weekly/${slug}.check.png`]);
 if (!existsSync(final)) throw new Error("No video was produced");
 const info = execFileSync(path.join(bin, "ffprobe.exe"), ["-v", "error", "-show_entries", "format=duration,size:stream=codec_name,width,height", "-of", "default=nw=1", final]);
-console.log(`${final}\n${info}`);
+mkdirSync("output", { recursive: true });
+copyFileSync(final, `output/${slug}.mp4`);
+console.log(`output/${slug}.mp4\n${final}\n${info}`);

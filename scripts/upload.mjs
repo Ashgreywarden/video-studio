@@ -1,11 +1,12 @@
 // Uploads one MP4 to your Postiz media library and prints its path. Does not post it.
 // Usage: node scripts/upload.mjs out/weekly/<slug>.mp4     (--check only tests the key)
-// The key comes from the POSTIZ_API_KEY user environment variable and is never printed.
+// The key comes from .env or the POSTIZ_API_KEY environment variable and is never printed.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const API = "https://api.postiz.com/public/v1";
+if (existsSync(".env")) process.loadEnvFile(".env");
 let key = process.env.POSTIZ_API_KEY;
 if (!key) {
   try {
